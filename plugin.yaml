@@ -1,0 +1,42 @@
+name: proton-platform
+label: Proton Mail
+kind: platform
+version: 0.1.0
+description: >
+  Standalone Proton Mail gateway platform adapter for Hermes Agent. Polls a
+  Proton-compatible client runtime for inbound email and sends threaded replies.
+author: Th0rgal
+requires_env:
+  - name: PROTON_ADDRESS
+    description: "Proton address used by the Hermes gateway"
+    prompt: "Proton address"
+    password: false
+  - name: PROTON_CLIENT_FACTORY
+    description: "Python client factory as module:function"
+    prompt: "Proton client factory"
+    password: false
+optional_env:
+  - name: PROTON_ALLOWED_USERS
+    description: "Comma-separated sender addresses allowed to use the agent"
+    prompt: "Allowed senders"
+    password: false
+  - name: PROTON_ALLOW_ALL_USERS
+    description: "Allow every sender (unsafe; development only)"
+    prompt: "Allow every sender?"
+    password: false
+  - name: PROTON_HOME_ADDRESS
+    description: "Recipient for cron and notification delivery"
+    prompt: "Home recipient"
+    password: false
+  - name: PROTON_POLL_INTERVAL
+    description: "Inbound polling interval in seconds (default: 15)"
+    prompt: "Poll interval"
+    password: false
+  - name: PROTON_SEEN_PATH
+    description: "Persistent dedupe state path"
+    prompt: "Seen-message state path"
+    password: false
+  - name: PROTON_MAILBOX
+    description: "JSON mailbox fixture for tests and dry runs; not a production transport"
+    prompt: "JSON mailbox fixture"
+    password: false
